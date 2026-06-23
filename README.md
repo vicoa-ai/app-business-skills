@@ -16,33 +16,22 @@ App Store or Play Store can use them, with any coding agent.
 
 ## Available skills
 
-| Skill | What it does |
-| --- | --- |
-| [`app-pricing-research`](./skills/app-pricing-research/SKILL.md) | Benchmark **any** App Store app's in-app-purchase / subscription prices across countries, with live USD conversion — one table per pricing tier. The starting point for a per-country pricing strategy. |
+- **[`app-pricing-research`](./skills/app-pricing-research/SKILL.md)** — benchmark **any** App Store app's in-app-purchase / subscription prices across countries, with live USD conversion — one table per pricing tier. The starting point for a per-country pricing strategy.
 
 ### Example output — `app-pricing-research`
 
 Running the skill on ChatGPT (app id `6448311069`) produces one table per
-pricing tier. Here's the **ChatGPT Go** tier; see
+pricing tier. A few representative rows from the **ChatGPT Go** tier — see
 [`examples/app-pricing-research-example-chatgpt.md`](./examples/app-pricing-research-example-chatgpt.md)
-for the full report (Plus, Pro 5x, Pro 20x, Go, credits).
+for the full report (all countries, all tiers: Plus, Pro 5x, Pro 20x, Go, credits).
 
 | Country | Local price | ≈ USD |
 |---|---|---|
 | 🇺🇸 United States (US) | $8.00 | $8.00 |
-| 🇮🇳 India (IN) | ₹ 399 | $4.23 |
-| 🇧🇷 Brazil (BR) | R$ 39,90 | $7.74 |
 | 🇬🇧 United Kingdom (GB) | £6.99 | $9.25 |
-| 🇩🇪 Germany (DE) | 7,99 € | $9.16 |
-| 🇫🇷 France (FR) | 7,99 € | $9.16 |
 | 🇯🇵 Japan (JP) | ¥1,400 | $8.68 |
-| 🇰🇷 South Korea (KR) | ￦13,000 | $8.49 |
-| 🇨🇦 Canada (CA) | $12.99 | $9.18 |
-| 🇦🇺 Australia (AU) | $13.00 | $9.12 |
-| 🇮🇩 Indonesia (ID) | Rp 75ribu | $4.22 |
-| 🇲🇽 Mexico (MX) | $129.00 | $7.44 |
-| 🇵🇭 Philippines (PH) | ₱ 300.00 | $4.94 |
-| 🇹🇼 Taiwan (TW) | NT$270.00 | $8.53 |
+| 🇧🇷 Brazil (BR) | R$ 39,90 | $7.74 |
+| 🇮🇳 India (IN) | ₹ 399 | $4.23 |
 
 _FX rates from open.er-api.com; snapshot 2026-06-21._
 
