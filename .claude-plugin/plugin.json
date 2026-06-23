@@ -1,0 +1,6 @@
+{
+  "name": "app-business-skills",
+  "skills": [
+    "./skills/app-pricing-research"
+  ]
+}

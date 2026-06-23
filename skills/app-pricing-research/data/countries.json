@@ -1,0 +1,1006 @@
+{
+ "default_markets": [
+  "us",
+  "in",
+  "br",
+  "gb",
+  "de",
+  "fr",
+  "jp",
+  "kr",
+  "ca",
+  "au",
+  "id",
+  "mx",
+  "ph",
+  "tw",
+  "hk",
+  "cn"
+ ],
+ "countries": {
+  "ad": {
+   "name": "Andorra",
+   "currency": "EUR"
+  },
+  "ae": {
+   "name": "United Arab Emirates",
+   "currency": "AED"
+  },
+  "af": {
+   "name": "Afghanistan",
+   "currency": "AFN"
+  },
+  "ag": {
+   "name": "Antigua and Barbuda",
+   "currency": "XCD"
+  },
+  "ai": {
+   "name": "Anguilla",
+   "currency": "XCD"
+  },
+  "al": {
+   "name": "Albania",
+   "currency": "ALL"
+  },
+  "am": {
+   "name": "Armenia",
+   "currency": "AMD"
+  },
+  "ao": {
+   "name": "Angola",
+   "currency": "AOA"
+  },
+  "ar": {
+   "name": "Argentina",
+   "currency": "ARS"
+  },
+  "as": {
+   "name": "American Samoa",
+   "currency": "USD"
+  },
+  "at": {
+   "name": "Austria",
+   "currency": "EUR"
+  },
+  "au": {
+   "name": "Australia",
+   "currency": "AUD"
+  },
+  "aw": {
+   "name": "Aruba",
+   "currency": "AWG"
+  },
+  "ax": {
+   "name": "Åland Islands",
+   "currency": "EUR"
+  },
+  "az": {
+   "name": "Azerbaijan",
+   "currency": "AZN"
+  },
+  "ba": {
+   "name": "Bosnia and Herzegovina",
+   "currency": "BAM"
+  },
+  "bb": {
+   "name": "Barbados",
+   "currency": "BBD"
+  },
+  "bd": {
+   "name": "Bangladesh",
+   "currency": "BDT"
+  },
+  "be": {
+   "name": "Belgium",
+   "currency": "EUR"
+  },
+  "bf": {
+   "name": "Burkina Faso",
+   "currency": "XOF"
+  },
+  "bg": {
+   "name": "Bulgaria",
+   "currency": "EUR"
+  },
+  "bh": {
+   "name": "Bahrain",
+   "currency": "BHD"
+  },
+  "bi": {
+   "name": "Burundi",
+   "currency": "BIF"
+  },
+  "bj": {
+   "name": "Benin",
+   "currency": "XOF"
+  },
+  "bl": {
+   "name": "Saint Barthélemy",
+   "currency": "EUR"
+  },
+  "bm": {
+   "name": "Bermuda",
+   "currency": "BMD"
+  },
+  "bn": {
+   "name": "Brunei",
+   "currency": "BND"
+  },
+  "bo": {
+   "name": "Bolivia",
+   "currency": "BOB"
+  },
+  "bq": {
+   "name": "Caribbean Netherlands",
+   "currency": "USD"
+  },
+  "br": {
+   "name": "Brazil",
+   "currency": "BRL"
+  },
+  "bs": {
+   "name": "Bahamas",
+   "currency": "BSD"
+  },
+  "bt": {
+   "name": "Bhutan",
+   "currency": "BTN"
+  },
+  "bw": {
+   "name": "Botswana",
+   "currency": "BWP"
+  },
+  "by": {
+   "name": "Belarus",
+   "currency": "BYN"
+  },
+  "bz": {
+   "name": "Belize",
+   "currency": "BZD"
+  },
+  "ca": {
+   "name": "Canada",
+   "currency": "CAD"
+  },
+  "cc": {
+   "name": "Cocos (Keeling) Islands",
+   "currency": "AUD"
+  },
+  "cd": {
+   "name": "DR Congo",
+   "currency": "CDF"
+  },
+  "cf": {
+   "name": "Central African Republic",
+   "currency": "XAF"
+  },
+  "cg": {
+   "name": "Congo",
+   "currency": "XAF"
+  },
+  "ch": {
+   "name": "Switzerland",
+   "currency": "CHF"
+  },
+  "ci": {
+   "name": "Ivory Coast",
+   "currency": "XOF"
+  },
+  "ck": {
+   "name": "Cook Islands",
+   "currency": "CKD"
+  },
+  "cl": {
+   "name": "Chile",
+   "currency": "CLP"
+  },
+  "cm": {
+   "name": "Cameroon",
+   "currency": "XAF"
+  },
+  "cn": {
+   "name": "China",
+   "currency": "CNY"
+  },
+  "co": {
+   "name": "Colombia",
+   "currency": "COP"
+  },
+  "cr": {
+   "name": "Costa Rica",
+   "currency": "CRC"
+  },
+  "cu": {
+   "name": "Cuba",
+   "currency": "CUC"
+  },
+  "cv": {
+   "name": "Cape Verde",
+   "currency": "CVE"
+  },
+  "cw": {
+   "name": "Curaçao",
+   "currency": "ANG"
+  },
+  "cx": {
+   "name": "Christmas Island",
+   "currency": "AUD"
+  },
+  "cy": {
+   "name": "Cyprus",
+   "currency": "EUR"
+  },
+  "cz": {
+   "name": "Czechia",
+   "currency": "CZK"
+  },
+  "de": {
+   "name": "Germany",
+   "currency": "EUR"
+  },
+  "dj": {
+   "name": "Djibouti",
+   "currency": "DJF"
+  },
+  "dk": {
+   "name": "Denmark",
+   "currency": "DKK"
+  },
+  "dm": {
+   "name": "Dominica",
+   "currency": "XCD"
+  },
+  "do": {
+   "name": "Dominican Republic",
+   "currency": "DOP"
+  },
+  "dz": {
+   "name": "Algeria",
+   "currency": "DZD"
+  },
+  "ec": {
+   "name": "Ecuador",
+   "currency": "USD"
+  },
+  "ee": {
+   "name": "Estonia",
+   "currency": "EUR"
+  },
+  "eg": {
+   "name": "Egypt",
+   "currency": "EGP"
+  },
+  "eh": {
+   "name": "Western Sahara",
+   "currency": "DZD"
+  },
+  "er": {
+   "name": "Eritrea",
+   "currency": "ERN"
+  },
+  "es": {
+   "name": "Spain",
+   "currency": "EUR"
+  },
+  "et": {
+   "name": "Ethiopia",
+   "currency": "ETB"
+  },
+  "fi": {
+   "name": "Finland",
+   "currency": "EUR"
+  },
+  "fj": {
+   "name": "Fiji",
+   "currency": "FJD"
+  },
+  "fk": {
+   "name": "Falkland Islands",
+   "currency": "FKP"
+  },
+  "fo": {
+   "name": "Faroe Islands",
+   "currency": "DKK"
+  },
+  "fr": {
+   "name": "France",
+   "currency": "EUR"
+  },
+  "ga": {
+   "name": "Gabon",
+   "currency": "XAF"
+  },
+  "gb": {
+   "name": "United Kingdom",
+   "currency": "GBP"
+  },
+  "gd": {
+   "name": "Grenada",
+   "currency": "XCD"
+  },
+  "ge": {
+   "name": "Georgia",
+   "currency": "GEL"
+  },
+  "gf": {
+   "name": "French Guiana",
+   "currency": "EUR"
+  },
+  "gg": {
+   "name": "Guernsey",
+   "currency": "GBP"
+  },
+  "gh": {
+   "name": "Ghana",
+   "currency": "GHS"
+  },
+  "gi": {
+   "name": "Gibraltar",
+   "currency": "GIP"
+  },
+  "gl": {
+   "name": "Greenland",
+   "currency": "DKK"
+  },
+  "gm": {
+   "name": "Gambia",
+   "currency": "GMD"
+  },
+  "gn": {
+   "name": "Guinea",
+   "currency": "GNF"
+  },
+  "gp": {
+   "name": "Guadeloupe",
+   "currency": "EUR"
+  },
+  "gq": {
+   "name": "Equatorial Guinea",
+   "currency": "XAF"
+  },
+  "gr": {
+   "name": "Greece",
+   "currency": "EUR"
+  },
+  "gs": {
+   "name": "South Georgia",
+   "currency": "SHP"
+  },
+  "gt": {
+   "name": "Guatemala",
+   "currency": "GTQ"
+  },
+  "gu": {
+   "name": "Guam",
+   "currency": "USD"
+  },
+  "gw": {
+   "name": "Guinea-Bissau",
+   "currency": "XOF"
+  },
+  "gy": {
+   "name": "Guyana",
+   "currency": "GYD"
+  },
+  "hk": {
+   "name": "Hong Kong",
+   "currency": "HKD"
+  },
+  "hn": {
+   "name": "Honduras",
+   "currency": "HNL"
+  },
+  "hr": {
+   "name": "Croatia",
+   "currency": "EUR"
+  },
+  "ht": {
+   "name": "Haiti",
+   "currency": "HTG"
+  },
+  "hu": {
+   "name": "Hungary",
+   "currency": "HUF"
+  },
+  "id": {
+   "name": "Indonesia",
+   "currency": "IDR"
+  },
+  "ie": {
+   "name": "Ireland",
+   "currency": "EUR"
+  },
+  "il": {
+   "name": "Israel",
+   "currency": "ILS"
+  },
+  "im": {
+   "name": "Isle of Man",
+   "currency": "GBP"
+  },
+  "in": {
+   "name": "India",
+   "currency": "INR"
+  },
+  "io": {
+   "name": "British Indian Ocean Territory",
+   "currency": "USD"
+  },
+  "iq": {
+   "name": "Iraq",
+   "currency": "IQD"
+  },
+  "ir": {
+   "name": "Iran",
+   "currency": "IRR"
+  },
+  "is": {
+   "name": "Iceland",
+   "currency": "ISK"
+  },
+  "it": {
+   "name": "Italy",
+   "currency": "EUR"
+  },
+  "je": {
+   "name": "Jersey",
+   "currency": "GBP"
+  },
+  "jm": {
+   "name": "Jamaica",
+   "currency": "JMD"
+  },
+  "jo": {
+   "name": "Jordan",
+   "currency": "JOD"
+  },
+  "jp": {
+   "name": "Japan",
+   "currency": "JPY"
+  },
+  "ke": {
+   "name": "Kenya",
+   "currency": "KES"
+  },
+  "kg": {
+   "name": "Kyrgyzstan",
+   "currency": "KGS"
+  },
+  "kh": {
+   "name": "Cambodia",
+   "currency": "KHR"
+  },
+  "ki": {
+   "name": "Kiribati",
+   "currency": "AUD"
+  },
+  "km": {
+   "name": "Comoros",
+   "currency": "KMF"
+  },
+  "kn": {
+   "name": "Saint Kitts and Nevis",
+   "currency": "XCD"
+  },
+  "kp": {
+   "name": "North Korea",
+   "currency": "KPW"
+  },
+  "kr": {
+   "name": "South Korea",
+   "currency": "KRW"
+  },
+  "kw": {
+   "name": "Kuwait",
+   "currency": "KWD"
+  },
+  "ky": {
+   "name": "Cayman Islands",
+   "currency": "KYD"
+  },
+  "kz": {
+   "name": "Kazakhstan",
+   "currency": "KZT"
+  },
+  "la": {
+   "name": "Laos",
+   "currency": "LAK"
+  },
+  "lb": {
+   "name": "Lebanon",
+   "currency": "LBP"
+  },
+  "lc": {
+   "name": "Saint Lucia",
+   "currency": "XCD"
+  },
+  "li": {
+   "name": "Liechtenstein",
+   "currency": "CHF"
+  },
+  "lk": {
+   "name": "Sri Lanka",
+   "currency": "LKR"
+  },
+  "lr": {
+   "name": "Liberia",
+   "currency": "LRD"
+  },
+  "ls": {
+   "name": "Lesotho",
+   "currency": "LSL"
+  },
+  "lt": {
+   "name": "Lithuania",
+   "currency": "EUR"
+  },
+  "lu": {
+   "name": "Luxembourg",
+   "currency": "EUR"
+  },
+  "lv": {
+   "name": "Latvia",
+   "currency": "EUR"
+  },
+  "ly": {
+   "name": "Libya",
+   "currency": "LYD"
+  },
+  "ma": {
+   "name": "Morocco",
+   "currency": "MAD"
+  },
+  "mc": {
+   "name": "Monaco",
+   "currency": "EUR"
+  },
+  "md": {
+   "name": "Moldova",
+   "currency": "MDL"
+  },
+  "me": {
+   "name": "Montenegro",
+   "currency": "EUR"
+  },
+  "mf": {
+   "name": "Saint Martin",
+   "currency": "EUR"
+  },
+  "mg": {
+   "name": "Madagascar",
+   "currency": "MGA"
+  },
+  "mh": {
+   "name": "Marshall Islands",
+   "currency": "USD"
+  },
+  "mk": {
+   "name": "North Macedonia",
+   "currency": "MKD"
+  },
+  "ml": {
+   "name": "Mali",
+   "currency": "XOF"
+  },
+  "mm": {
+   "name": "Myanmar",
+   "currency": "MMK"
+  },
+  "mn": {
+   "name": "Mongolia",
+   "currency": "MNT"
+  },
+  "mo": {
+   "name": "Macau",
+   "currency": "MOP"
+  },
+  "mp": {
+   "name": "Northern Mariana Islands",
+   "currency": "USD"
+  },
+  "mq": {
+   "name": "Martinique",
+   "currency": "EUR"
+  },
+  "mr": {
+   "name": "Mauritania",
+   "currency": "MRU"
+  },
+  "ms": {
+   "name": "Montserrat",
+   "currency": "XCD"
+  },
+  "mt": {
+   "name": "Malta",
+   "currency": "EUR"
+  },
+  "mu": {
+   "name": "Mauritius",
+   "currency": "MUR"
+  },
+  "mv": {
+   "name": "Maldives",
+   "currency": "MVR"
+  },
+  "mw": {
+   "name": "Malawi",
+   "currency": "MWK"
+  },
+  "mx": {
+   "name": "Mexico",
+   "currency": "MXN"
+  },
+  "my": {
+   "name": "Malaysia",
+   "currency": "MYR"
+  },
+  "mz": {
+   "name": "Mozambique",
+   "currency": "MZN"
+  },
+  "na": {
+   "name": "Namibia",
+   "currency": "NAD"
+  },
+  "nc": {
+   "name": "New Caledonia",
+   "currency": "XPF"
+  },
+  "ne": {
+   "name": "Niger",
+   "currency": "XOF"
+  },
+  "nf": {
+   "name": "Norfolk Island",
+   "currency": "AUD"
+  },
+  "ng": {
+   "name": "Nigeria",
+   "currency": "NGN"
+  },
+  "ni": {
+   "name": "Nicaragua",
+   "currency": "NIO"
+  },
+  "nl": {
+   "name": "Netherlands",
+   "currency": "EUR"
+  },
+  "no": {
+   "name": "Norway",
+   "currency": "NOK"
+  },
+  "np": {
+   "name": "Nepal",
+   "currency": "NPR"
+  },
+  "nr": {
+   "name": "Nauru",
+   "currency": "AUD"
+  },
+  "nu": {
+   "name": "Niue",
+   "currency": "NZD"
+  },
+  "nz": {
+   "name": "New Zealand",
+   "currency": "NZD"
+  },
+  "om": {
+   "name": "Oman",
+   "currency": "OMR"
+  },
+  "pa": {
+   "name": "Panama",
+   "currency": "PAB"
+  },
+  "pe": {
+   "name": "Peru",
+   "currency": "PEN"
+  },
+  "pf": {
+   "name": "French Polynesia",
+   "currency": "XPF"
+  },
+  "pg": {
+   "name": "Papua New Guinea",
+   "currency": "PGK"
+  },
+  "ph": {
+   "name": "Philippines",
+   "currency": "PHP"
+  },
+  "pk": {
+   "name": "Pakistan",
+   "currency": "PKR"
+  },
+  "pl": {
+   "name": "Poland",
+   "currency": "PLN"
+  },
+  "pm": {
+   "name": "Saint Pierre and Miquelon",
+   "currency": "EUR"
+  },
+  "pn": {
+   "name": "Pitcairn Islands",
+   "currency": "NZD"
+  },
+  "pr": {
+   "name": "Puerto Rico",
+   "currency": "USD"
+  },
+  "ps": {
+   "name": "Palestine",
+   "currency": "EGP"
+  },
+  "pt": {
+   "name": "Portugal",
+   "currency": "EUR"
+  },
+  "pw": {
+   "name": "Palau",
+   "currency": "USD"
+  },
+  "py": {
+   "name": "Paraguay",
+   "currency": "PYG"
+  },
+  "qa": {
+   "name": "Qatar",
+   "currency": "QAR"
+  },
+  "re": {
+   "name": "Réunion",
+   "currency": "EUR"
+  },
+  "ro": {
+   "name": "Romania",
+   "currency": "RON"
+  },
+  "rs": {
+   "name": "Serbia",
+   "currency": "RSD"
+  },
+  "ru": {
+   "name": "Russia",
+   "currency": "RUB"
+  },
+  "rw": {
+   "name": "Rwanda",
+   "currency": "RWF"
+  },
+  "sa": {
+   "name": "Saudi Arabia",
+   "currency": "SAR"
+  },
+  "sb": {
+   "name": "Solomon Islands",
+   "currency": "SBD"
+  },
+  "sc": {
+   "name": "Seychelles",
+   "currency": "SCR"
+  },
+  "sd": {
+   "name": "Sudan",
+   "currency": "SDG"
+  },
+  "se": {
+   "name": "Sweden",
+   "currency": "SEK"
+  },
+  "sg": {
+   "name": "Singapore",
+   "currency": "SGD"
+  },
+  "sh": {
+   "name": "Saint Helena, Ascension and Tristan da Cunha",
+   "currency": "GBP"
+  },
+  "si": {
+   "name": "Slovenia",
+   "currency": "EUR"
+  },
+  "sj": {
+   "name": "Svalbard and Jan Mayen",
+   "currency": "NOK"
+  },
+  "sk": {
+   "name": "Slovakia",
+   "currency": "EUR"
+  },
+  "sl": {
+   "name": "Sierra Leone",
+   "currency": "SLL"
+  },
+  "sm": {
+   "name": "San Marino",
+   "currency": "EUR"
+  },
+  "sn": {
+   "name": "Senegal",
+   "currency": "XOF"
+  },
+  "so": {
+   "name": "Somalia",
+   "currency": "SOS"
+  },
+  "sr": {
+   "name": "Suriname",
+   "currency": "SRD"
+  },
+  "ss": {
+   "name": "South Sudan",
+   "currency": "SSP"
+  },
+  "st": {
+   "name": "São Tomé and Príncipe",
+   "currency": "STN"
+  },
+  "sv": {
+   "name": "El Salvador",
+   "currency": "USD"
+  },
+  "sx": {
+   "name": "Sint Maarten",
+   "currency": "ANG"
+  },
+  "sy": {
+   "name": "Syria",
+   "currency": "SYP"
+  },
+  "sz": {
+   "name": "Eswatini",
+   "currency": "SZL"
+  },
+  "tc": {
+   "name": "Turks and Caicos Islands",
+   "currency": "USD"
+  },
+  "td": {
+   "name": "Chad",
+   "currency": "XAF"
+  },
+  "tf": {
+   "name": "French Southern and Antarctic Lands",
+   "currency": "EUR"
+  },
+  "tg": {
+   "name": "Togo",
+   "currency": "XOF"
+  },
+  "th": {
+   "name": "Thailand",
+   "currency": "THB"
+  },
+  "tj": {
+   "name": "Tajikistan",
+   "currency": "TJS"
+  },
+  "tk": {
+   "name": "Tokelau",
+   "currency": "NZD"
+  },
+  "tl": {
+   "name": "Timor-Leste",
+   "currency": "USD"
+  },
+  "tm": {
+   "name": "Turkmenistan",
+   "currency": "TMT"
+  },
+  "tn": {
+   "name": "Tunisia",
+   "currency": "TND"
+  },
+  "to": {
+   "name": "Tonga",
+   "currency": "TOP"
+  },
+  "tr": {
+   "name": "Türkiye",
+   "currency": "TRY"
+  },
+  "tt": {
+   "name": "Trinidad and Tobago",
+   "currency": "TTD"
+  },
+  "tv": {
+   "name": "Tuvalu",
+   "currency": "AUD"
+  },
+  "tw": {
+   "name": "Taiwan",
+   "currency": "TWD"
+  },
+  "tz": {
+   "name": "Tanzania",
+   "currency": "TZS"
+  },
+  "ua": {
+   "name": "Ukraine",
+   "currency": "UAH"
+  },
+  "ug": {
+   "name": "Uganda",
+   "currency": "UGX"
+  },
+  "um": {
+   "name": "United States Minor Outlying Islands",
+   "currency": "USD"
+  },
+  "us": {
+   "name": "United States",
+   "currency": "USD"
+  },
+  "uy": {
+   "name": "Uruguay",
+   "currency": "UYU"
+  },
+  "uz": {
+   "name": "Uzbekistan",
+   "currency": "UZS"
+  },
+  "va": {
+   "name": "Vatican City",
+   "currency": "EUR"
+  },
+  "vc": {
+   "name": "Saint Vincent and the Grenadines",
+   "currency": "XCD"
+  },
+  "ve": {
+   "name": "Venezuela",
+   "currency": "VES"
+  },
+  "vg": {
+   "name": "British Virgin Islands",
+   "currency": "USD"
+  },
+  "vi": {
+   "name": "United States Virgin Islands",
+   "currency": "USD"
+  },
+  "vn": {
+   "name": "Vietnam",
+   "currency": "VND"
+  },
+  "vu": {
+   "name": "Vanuatu",
+   "currency": "VUV"
+  },
+  "wf": {
+   "name": "Wallis and Futuna",
+   "currency": "XPF"
+  },
+  "ws": {
+   "name": "Samoa",
+   "currency": "WST"
+  },
+  "xk": {
+   "name": "Kosovo",
+   "currency": "EUR"
+  },
+  "ye": {
+   "name": "Yemen",
+   "currency": "YER"
+  },
+  "yt": {
+   "name": "Mayotte",
+   "currency": "EUR"
+  },
+  "za": {
+   "name": "South Africa",
+   "currency": "ZAR"
+  },
+  "zm": {
+   "name": "Zambia",
+   "currency": "ZMW"
+  },
+  "zw": {
+   "name": "Zimbabwe",
+   "currency": "BWP"
+  }
+ }
+}
