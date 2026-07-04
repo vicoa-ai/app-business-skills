@@ -35,7 +35,7 @@ an unknown *code* is still tried best-effort. With no `--countries`, it uses the
 **`default_markets`** list in `data/countries.json` — edit that list to change your standing set
 of interested markets. To target the user's **own top markets**, first pull installs/proceeds by
 territory from App Store Connect (Sales & Trends needs a Sales/Finance/Admin key + vendor number;
-the rich Analytics Reports API needs an Admin key — see the `vicoa-pricing-cli` skill).
+the rich Analytics Reports API needs an Admin key).
 
 ## How it works
 - **Prices**: the App Store listing is rendered per storefront with the gstack `browse` binary

@@ -1,6 +1,9 @@
 {
   "name": "app-business-skills",
   "skills": [
-    "./skills/app-pricing-research"
+    "./skills/app-pricing-research",
+    "./skills/app-pricing-localize",
+    "./skills/app-pricing-apply",
+    "./skills/app-release-notes"
   ]
 }

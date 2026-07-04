@@ -1,28 +1,30 @@
 #!/usr/bin/env python3
-"""app-pricing-localize — compute localized App Store subscription prices, compare
-approaches (PPP / competitor benchmark / App Masters), and bundle the chosen plan +
-`asc` set commands into one markdown report.
+"""app-pricing-localize — COMPUTE localized App Store subscription prices via PPP /
+competitor benchmark / App Masters, and render a comparison, a single-product report,
+or a multi-product price matrix.
+
+This skill only COMPUTES and writes markdown — it never touches any store. To APPLY the
+resulting matrix/report to the App Store or Google Play, hand it to the sibling
+`app-pricing-apply` skill.
 
 Pipeline (see SKILL.md for the question flow):
   1. read the subscription's CURRENT price per territory (App Store Connect API)
   2. PPP baseline  : partial-PPP off the anchor, World Bank price levels + live FX
   3. (optional)    : competitor benchmark column from any markdown file you pass in
-                     (an app-pricing-research report, an export, or hand-rolled)
   4. (optional)    : App Masters ladder column (+ same-number anchor folded in)
-  5. compare       : interactive view — one row per territory, local + ≈USD for each approach
-  6. report        : ONE markdown file with three sections — the comparison, the final
-                     per-country pricing table for the chosen approach, and the `asc … prices
-                     set --preserved` commands. The shareable artifact for the pricing change.
+  5. compare/report: one-product side-by-side / final table
+  6. matrix        : MULTIPLE products merged into one wide per-tier table (current→new cells).
+                     This matrix .md is the human-editable source of truth `app-pricing-apply` reads.
 
-Self-contained: Python stdlib + PyJWT. Read-only — nothing is written to App Store Connect
-by this tool; you copy/run the printed `asc` block when ready.
+Self-contained: Python stdlib + PyJWT. Read-only against App Store Connect.
 
 Commands
   compare --product P [--anchor-currency USD] [--anchor-price N]
           [--approaches ppp,benchmark,appmasters] [--k 0.6] [--floor 0.40]
           [--benchmark-file f.md] [--countries USA,IND,…] [--out doc.md]
-  report  --product P --approach ppp|benchmark|appmasters [same inputs]
-          [--start-date YYYY-MM-DD] [--out doc.md]
+  report  --product P --approach ppp|benchmark|appmasters [same inputs] [--out doc.md]
+  matrix  --products P1,P2,… [--labels 'Weekly,Monthly,…'] [--usd-ref 0]
+          [--k 0.6] [--floor 0.40] [--countries …] [--out matrix.md]
 
 Required env: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_PATH, ASC_BUNDLE_ID.
   ASC_KEY_ID     — App Store Connect API key id (e.g. XXXXXXXXXX)
@@ -41,7 +43,8 @@ import sys
 import time
 import urllib.error
 import urllib.request
-from datetime import date, timedelta
+import functools
+import types
 from pathlib import Path
 
 import jwt  # PyJWT (needs `cryptography` for ES256)
@@ -138,17 +141,25 @@ def territory_currency() -> dict:
 
 
 def current_prices(sid: str) -> dict:
-    """iso3 -> current customerPrice (one paged call, all priced territories)."""
+    """iso3 -> current LIVE customerPrice (one paged call, all priced territories).
+
+    A subscription can hold future *scheduled* price changes (records with a startDate) alongside
+    its live base price (startDate null). We report the live price, so the matrix shows what
+    customers pay now — a scheduled record is used only if a territory has no live record."""
     data, inc = get_paged(
         f"/v1/subscriptions/{sid}/prices?include=subscriptionPricePoint,territory&limit=200")
-    out = {}
+    live, scheduled = {}, {}
     for pr in data:
         terr = pr["relationships"]["territory"]["data"]["id"]
         ppid = pr["relationships"]["subscriptionPricePoint"]["data"]["id"]
         pp = inc.get(("subscriptionPricePoints", ppid))
-        if pp:
-            out[terr] = float(pp["attributes"]["customerPrice"])
-    return out
+        if not pp:
+            continue
+        price = float(pp["attributes"]["customerPrice"])
+        (scheduled if pr["attributes"].get("startDate") else live).setdefault(terr, price)
+    for terr, price in scheduled.items():
+        live.setdefault(terr, price)
+    return live
 
 
 # ─── External data: World Bank PPP price levels + live FX ───────────────────────────
@@ -167,6 +178,7 @@ def _wb(indicator: str) -> dict:
     return out
 
 
+@functools.lru_cache(maxsize=None)
 def price_levels() -> tuple[dict, str]:
     """iso3 -> price level (PPP factor / official FX, US≈1.0). Returns (levels, latest_year)."""
     ppp, fcrf = _wb("PA.NUS.PPP"), _wb("PA.NUS.FCRF")
@@ -180,13 +192,14 @@ def price_levels() -> tuple[dict, str]:
     return levels, (max(years) if years else "?")
 
 
+@functools.lru_cache(maxsize=None)
 def fx_rates() -> tuple[dict, str]:
     with urllib.request.urlopen("https://open.er-api.com/v6/latest/USD", timeout=60) as r:
         d = json.loads(r.read().decode())
     return d["rates"], d.get("time_last_update_utc", "?")
 
 
-# ─── Charm snapping (display heuristic; real Apple point is picked by `asc --price`) ─
+# ─── Charm snapping (display heuristic; the real Apple point is resolved by app-pricing-apply) ─
 def _price_tail(cur: float | None, currency: str) -> int | None:
     """Last-two-digits tail of the current price, if the current price has a distinctive
     charm tail worth preserving. Returns None for round prices (¥2000, ₩19000, R$79.00)
@@ -217,7 +230,7 @@ def snap_charm(p: float, currency: str, current: float | None = None) -> float:
       • No current known                    → magnitude snap    (safe default)
 
     Half-way values round UP toward the current integer part (16.49 with tail 99 → 16.99).
-    Real Apple price-points are picked by `asc --price` on set; this snap is display-only."""
+    Real Apple price-points are resolved by app-pricing-apply on set; this snap is display-only."""
     if p <= 0:
         return p
     tail = _price_tail(current, currency)
@@ -560,26 +573,64 @@ def _final_table(res: dict, approach: str) -> tuple[str, int]:
     return "\n".join(L), changed
 
 
-def _apply_commands(res: dict, approach: str, product: str, start_date: str) -> str:
-    """`asc … prices set --preserved --start-date` lines — only territories that actually change.
+def _matrix_cell(current: float | None, new: float | None, ccy: str) -> str:
+    """`current→new`, or a single value when PPP leaves it unchanged, or `—` for no data."""
+    if new is None:
+        return "—"
+    if current is not None and abs(current - new) > 1e-9:
+        return f"{fmt(current, ccy)}→{fmt(new, ccy)}"
+    return fmt(new, ccy)
 
-    `--start-date` is REQUIRED on an already-approved subscription. A bare set (no start date)
-    is treated by Apple as (re)creating the subscription's *initial* price and is rejected with
-    "Initial price cannot be created again after subscription is approved." The per-territory
-    prices you read back are usually auto-equalized from the US base (not explicit price records),
-    so any reprice is a *scheduled price change* and needs an effective date >= today. The change
-    takes effect for new subscribers on `start_date`."""
-    lines = []
-    aid = app_id()  # one API call, not one per territory
-    for r in res["rows"]:
-        loc = r.get(approach, (None,))[0]
-        if loc is None or (r["current"] is not None and loc >= r["current"]):
+
+def cmd_matrix(args) -> str:
+    """`matrix` subcommand: PPP for MULTIPLE products merged into one wide per-tier table
+    (the human-editable source of truth consumed by the `app-pricing-apply` skill)."""
+    products = [p.strip() for p in args.products.split(",")]
+    labels = [l.strip() for l in args.labels.split(",")] if args.labels else products
+    if len(labels) != len(products):
+        sys.exit("--labels must list the same number of items as --products")
+    results = []
+    for pid in products:                       # price_levels()/fx_rates() are cached across these
+        a = types.SimpleNamespace(product=pid, anchor_currency=args.anchor_currency,
+                                  anchor_price=None, approaches="ppp", k=args.k, floor=args.floor,
+                                  benchmark_file=None, benchmark_tier=None, countries=args.countries)
+        results.append(compute(a))
+    return render_matrix(products, labels, results, args.usd_ref, args)
+
+
+def render_matrix(products: list, labels: list, results: list, usd_ref: int, args) -> str:
+    row_by = [{r["iso3"]: r for r in res["rows"]} for res in results]
+    isos: set = set()
+    for rb in row_by:
+        isos |= set(rb)
+    ref = max(0, min(usd_ref, len(products) - 1))
+    recs = []
+    for iso in isos:
+        base = row_by[ref].get(iso) or next((rb.get(iso) for rb in row_by if rb.get(iso)), None)
+        if not base:
             continue
-        lines.append(
-            f"asc subscriptions pricing prices set --subscription-id {product} "
-            f"--app {aid} --territory {r['iso3']} --price {fmt(loc, r['ccy'])} "
-            f"--preserved --start-date {start_date}")
-    return "\n".join(lines) if lines else "# (no changes — every territory is already at/below target)"
+        ref_row = row_by[ref].get(iso)
+        ref_usd = ref_row["ppp"][1] if ref_row else None
+        cells = [(rb[iso]["current"], rb[iso]["ppp"][0]) if iso in rb else (None, None) for rb in row_by]
+        recs.append((iso, base["ccy"], base["ppp"][2], ref_usd, cells))
+    at = results[0].get("anchor_terr")           # anchor territory (USA for USD) pinned first
+    recs.sort(key=lambda t: (t[0] != at, t[2] is None, t[2] if t[2] is not None else 0.0, t[0]))
+
+    anchors = " · ".join(f"{lab} **${res['anchor_usd']:.2f}**" for lab, res in zip(labels, results))
+    head = ["Country", "Cur", "PL", "≈$"] + labels
+    L = ["# Localized price matrix (all products · all territories)", "",
+         f"_Partial-PPP (k={args.k}, floor={args.floor}) off each tier's US anchor — {anchors}. "
+         f"PPP {results[0]['pl_year']} · FX {results[0]['fx_date']} · {len(recs)} territories. "
+         f"Local prices are charm-snapped and capped at current (only ever lowers). Each tier cell "
+         f"= **current→new**; a single value = unchanged. `PL` = World Bank price level (US≈1.0). "
+         f"`≈$` = the new USD-equivalent of **{labels[ref]}** (the market's PPP depth)._", "",
+         "| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
+    for iso, ccy, pl, ref_usd, cells in recs:
+        row = [country_label(iso), ccy, f"{pl:.2f}" if pl is not None else "—",
+               f"{ref_usd:.2f}" if ref_usd else "—"]
+        row += [_matrix_cell(cur, new, ccy) for cur, new in cells]
+        L.append("| " + " | ".join(row) + " |")
+    return "\n".join(L)
 
 
 def render_compare(res: dict) -> str:
@@ -592,12 +643,13 @@ def render_compare(res: dict) -> str:
         "",
         "_PPP = partial purchasing-power (World Bank price level). benchmark = chosen "
         "competitor app. appmasters = App Masters ladder + same-number anchor. Local prices "
-        "are charm-snapped for display; `asc --price` lands the nearest real Apple point on set._",
+        "are charm-snapped for display; app-pricing-apply lands the nearest real Apple point on set._",
     ])
 
 
-def render_report(res: dict, approach: str, product: str, start_date: str) -> str:
-    """`report` subcommand: comparison + final pricing table + apply commands, all in one md."""
+def render_report(res: dict, approach: str, product: str) -> str:
+    """`report` subcommand: comparison + final per-country pricing table for one product.
+    Applying is a separate step — hand the matrix/report to the `app-pricing-apply` skill."""
     if approach not in res["approaches"]:
         sys.exit(f"approach '{approach}' not in computed approaches {res['approaches']}")
     final_md, changed = _final_table(res, approach)
@@ -611,28 +663,9 @@ def render_report(res: dict, approach: str, product: str, start_date: str) -> st
         f"## Final pricing — {approach.upper()}",
         final_md,
         "",
-        f"_{changed} of {len(res['rows'])} territories change. `asc` only ever lowers — "
-        "rows with Δ ≥ 0 stay at their current price on apply._",
-        "",
-        "## Apply (asc commands)",
-        f"_Scheduled effective **{start_date}** (`--start-date`, defaults to 2 days out — Apple "
-        "requires roughly a 2-day lead and the minimum advances day-to-day, so bump it if the "
-        "report ages or a create is rejected with \"must be on or after ...\"). On an already-approved "
-        "subscription a bare set is rejected (\"Initial price cannot be created again after "
-        "subscription is approved\") because the per-territory prices are auto-equalized from the "
-        "US base, not explicit records — so every reprice is a scheduled change and needs a start "
-        "date. **A DECREASE always applies to existing subscribers** — Apple does not let you "
-        "preserve the higher price for them on a price cut, so `--preserved`/`preserveCurrentPrice` "
-        "is a no-op here (the record reads back `preserved: false`); every cut reaches existing + "
-        "new subscribers on the start date. If you have multiple `asc` credentials, prepend "
-        "`asc --profile <name> …` (global flag — BEFORE the subcommand, not after). Note `asc "
-        "--price` FAILS when the value isn't a real Apple price point; a direct-API POST that "
-        "resolves the nearest price point ≤ target is more robust (and there is no bulk endpoint — "
-        "one POST per territory, fast from a single process)._",
-        "",
-        "```bash",
-        _apply_commands(res, approach, product, start_date),
-        "```",
+        f"_{changed} of {len(res['rows'])} territories change (PPP only ever lowers — rows with "
+        "Δ ≥ 0 keep their current price). To apply these prices to the App Store or Google Play, "
+        "use the **app-pricing-apply** skill._",
     ])
 
 
@@ -657,12 +690,30 @@ def main() -> None:
         if name == "report":
             p.add_argument("--approach", required=True,
                            help="ppp|benchmark|appmasters — the one the user picked")
-            p.add_argument("--start-date", default=None,
-                           help="Effective date (YYYY-MM-DD) for the scheduled price change emitted "
-                                "in the asc commands. REQUIRED by Apple on an approved subscription; "
-                                "defaults to 2 days out (Apple enforces a ~2-day lead and the minimum "
-                                "advances daily). Bump it if a create is rejected 'must be on or after ...'.")
+
+    # `matrix` — PPP for MULTIPLE products merged into one wide per-tier table.
+    m = sub.add_parser("matrix")
+    m.add_argument("--products", required=True, help="Comma-separated productIds, one column each")
+    m.add_argument("--labels", default=None,
+                   help="Comma-separated friendly column headers, parallel to --products "
+                        "(e.g. 'Weekly,Monthly,Yearly $89.99'). Default: the productIds. These "
+                        "headers are the tier names app-pricing-apply matches with --tier.")
+    m.add_argument("--usd-ref", type=int, default=0,
+                   help="Index of the product used for the ≈$ (PPP-depth) column. Default 0.")
+    m.add_argument("--anchor-currency", default="USD")
+    m.add_argument("--k", type=float, default=0.6)
+    m.add_argument("--floor", type=float, default=0.40)
+    m.add_argument("--countries", default=None)
+    m.add_argument("--out", default=None)
     args = ap.parse_args()
+
+    if args.cmd == "matrix":
+        out = cmd_matrix(args)
+        print(out)
+        if args.out:
+            Path(args.out).write_text(out + "\n")
+            print(f"\n(written to {args.out})", file=sys.stderr)
+        return
 
     # `report` always includes the chosen approach in the comparison — fold it into
     # --approaches if the user didn't list it there.
@@ -680,14 +731,7 @@ def main() -> None:
                  "per-country lowest ratio across all tiers.")
 
     res = compute(args)
-    if args.cmd == "compare":
-        out = render_compare(res)
-    else:
-        # Scheduled price changes need an effective date >= today; default to tomorrow.
-        # Apple enforces a ~2-day lead time on scheduled price changes (and the minimum advances
-        # daily) — default 2 days out, not "tomorrow", or the emitted commands get rejected.
-        start_date = args.start_date or (date.today() + timedelta(days=2)).isoformat()
-        out = render_report(res, args.approach, args.product, start_date)
+    out = render_compare(res) if args.cmd == "compare" else render_report(res, args.approach, args.product)
     print(out)
     if args.out:
         Path(args.out).write_text(out)

@@ -17,6 +17,9 @@ App Store or Play Store can use them, with any coding agent.
 ## Available skills
 
 - **[`app-pricing-research`](./skills/app-pricing-research/SKILL.md)** — benchmark **any** App Store app's in-app-purchase / subscription prices across countries, with live USD conversion — one table per pricing tier. The starting point for a per-country pricing strategy.
+- **[`app-pricing-localize`](./skills/app-pricing-localize/SKILL.md)** — compute your app's country-localized subscription prices via **PPP** (World Bank purchasing power), an optional competitor benchmark, and the App Masters charm ladder — rendered as a side-by-side comparison, a single-product report, or a multi-product **price matrix** (one column per tier, `current→new` cells). Read-only; produces the editable price matrix across the subscriptions you intended to change.
+- **[`app-pricing-apply`](./skills/app-pricing-apply/SKILL.md)** — push a price matrix live to the **App Store** and/or **Google Play**, one tier at a time. Resolves real Apple price points / Google regional configs, handles per-region currency differences, dry-runs by default, and **only ever lowers**.
+- **[`app-release-notes`](./skills/app-release-notes/SKILL.md)** — set the App Store **"What's New"** (release notes) for a version across every active locale: auto-resolves the editable version, translates the notes per store language, applies via the `asc` CLI, and verifies — without touching the marketing Description.
 
 ### Example output — `app-pricing-research`
 
@@ -33,20 +36,12 @@ for the full report (all countries, all tiers: Plus, Pro 5x, Pro 20x, Go, credit
 | 🇧🇷 Brazil (BR) | R$ 39,90 | $7.74 |
 | 🇮🇳 India (IN) | ₹ 399 | $4.23 |
 
-_FX rates from open.er-api.com; snapshot 2026-06-21._
-
 ## Roadmap
 
-The repo is built to grow. Planned additions in the pricing track:
+The **research → decide → apply** loop for pricing is now complete:
+`app-pricing-research` (benchmark) → `app-pricing-localize` (compute a per-country
+price matrix) → `app-pricing-apply` (roll it out to the App Store and Google Play).
 
-- **Price suggestion** — fetch your *own* app's current prices from the
-  store, line them up against the `app-pricing-research` benchmark, and produce a
-  current → target price table for per-country / per-region pricing (e.g. PPP
-  adjustments).
-- **Price rollout** — take that target table and set the prices automatically
-  across both the **App Store** and **Google Play Store**.
-
-Together these form a research → decide → apply loop for app pricing.
 
 ## Install (any coding agent)
 
