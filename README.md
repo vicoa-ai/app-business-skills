@@ -56,10 +56,7 @@ anchor (US) row first. `PL` = World Bank price level (US ≈ 1.0); `≈$` = new 
 | Country | Cur | PL | ≈$ | Weekly | Monthly | Yearly $89.99 | Yearly $119.99 |
 |---|---|---|---|---|---|---|---|
 | 🇺🇸 United States (USA) | USD | 1.00 | 12.99 | 4.99 | 12.99 | 89.99 | 119.99 |
-| 🇮🇳 India (IND) | INR | 0.23 | 7.33 | 499→299 | 1299→699 | 9900→4600 | 11900→6200 |
-| 🇮🇩 Indonesia (IDN) | IDR | 0.29 | 7.23 | 89000→51000 | 229000→130000 | 1499000→930000 | 1999000→1200000 |
 | 🇧🇷 Brazil (BRA) | BRL | 0.46 | 8.82 | 29.90→17.90 | 79.90→45.90 | 599.90→315.90 | 799.90→420.90 |
-| 🇯🇵 Japan (JPN) | JPY | 0.65 | 10.54 | 800→640 | 2000→1700 | 15000→11000 | 20000→15000 |
 | 🇩🇪 Germany (DEU) | EUR | 0.76 | 11.43 | 5.99→3.99 | 14.99→9.99 | 99.99→66.99 | 129.99→89.99 |
 
 _Six countries shown; the real output covers every priced territory. The matrix `.md` is the
