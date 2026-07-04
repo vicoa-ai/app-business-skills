@@ -36,6 +36,35 @@ for the full report (all countries, all tiers: Plus, Pro 5x, Pro 20x, Go, credit
 | 🇧🇷 Brazil (BR) | R$ 39,90 | $7.74 |
 | 🇮🇳 India (IN) | ₹ 399 | $4.23 |
 
+### Example output — `app-pricing-localize`
+
+A **single subscription's** PPP price table (`report`) — `Was → New` in local currency,
+`≈$` and `Δ$` for sanity. Only ever lowers (US anchor unchanged):
+
+| Country | Currency | New | ≈$ | Was | Δ $ |
+|---|---|---|---|---|---|
+| 🇺🇸 United States (USA) | USD | 12.99 | 12.99 | 12.99 | — |
+| 🇮🇳 India (IND) | INR | 699 | 7.33 | 1299 | -6.29 |
+| 🇮🇩 Indonesia (IDN) | IDR | 130000 | 7.23 | 229000 | -5.51 |
+| 🇧🇷 Brazil (BRA) | BRL | 45.90 | 8.82 | 79.90 | -6.54 |
+| 🇯🇵 Japan (JPN) | JPY | 1700 | 10.54 | 2000 | -1.86 |
+| 🇩🇪 Germany (DEU) | EUR | 9.99 | 11.43 | 14.99 | -5.72 |
+
+The multi-product **price matrix** (`matrix`) — one column per tier, `current→new` cells,
+anchor (US) row first. `PL` = World Bank price level (US ≈ 1.0); `≈$` = new monthly USD:
+
+| Country | Cur | PL | ≈$ | Weekly | Monthly | Yearly $89.99 | Yearly $119.99 |
+|---|---|---|---|---|---|---|---|
+| 🇺🇸 United States (USA) | USD | 1.00 | 12.99 | 4.99 | 12.99 | 89.99 | 119.99 |
+| 🇮🇳 India (IND) | INR | 0.23 | 7.33 | 499→299 | 1299→699 | 9900→4600 | 11900→6200 |
+| 🇮🇩 Indonesia (IDN) | IDR | 0.29 | 7.23 | 89000→51000 | 229000→130000 | 1499000→930000 | 1999000→1200000 |
+| 🇧🇷 Brazil (BRA) | BRL | 0.46 | 8.82 | 29.90→17.90 | 79.90→45.90 | 599.90→315.90 | 799.90→420.90 |
+| 🇯🇵 Japan (JPN) | JPY | 0.65 | 10.54 | 800→640 | 2000→1700 | 15000→11000 | 20000→15000 |
+| 🇩🇪 Germany (DEU) | EUR | 0.76 | 11.43 | 5.99→3.99 | 14.99→9.99 | 99.99→66.99 | 129.99→89.99 |
+
+_Six countries shown; the real output covers every priced territory. The matrix `.md` is the
+editable hand-off to `app-pricing-apply`._
+
 ## Roadmap
 
 The **research → decide → apply** loop for pricing is now complete:
